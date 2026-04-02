@@ -1,0 +1,1347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Metacognitive Awareness Inventory (MAI)</title>
+    <script src="config.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .form-radio {
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+            display: inline-block;
+            position: relative;
+            background-color: #f9fafb;
+            color: #4f46e5;
+            border: 2px solid #d1d5db;
+            border-radius: 50%;
+            width: 1.25em;
+            height: 1.25em;
+            cursor: pointer;
+            margin-right: 0.5rem;
+            transition: background-color 0.2s ease-in-out, border-color 0.2s ease-in-out;
+        }
+        .form-radio:checked { border-color: #4f46e5; background-color: #4f46e5; }
+        .form-radio:checked::after {
+            content: '';
+            position: absolute;
+            top: 50%; left: 50%;
+            width: 0.5em; height: 0.5em;
+            border-radius: 50%;
+            background-color: white;
+            transform: translate(-50%, -50%);
+        }
+        .form-radio:focus { outline: none; box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.4); }
+        .screen { display: none; }
+        .screen.active { display: block; }
+        .ai-prompt-box {
+            background: #f0f9ff;
+            border: 1px solid #bae6fd;
+            border-radius: 0.5rem;
+            padding: 0.75rem 1rem;
+        }
+        .copy-btn {
+            font-size: 0.7rem;
+            padding: 2px 8px;
+            border-radius: 4px;
+            border: 1px solid #7dd3fc;
+            color: #0369a1;
+            background: white;
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+        .copy-btn:hover { background: #e0f2fe; }
+        .copy-btn.copied { background: #d1fae5; border-color: #6ee7b7; color: #065f46; }
+        .pathway-card {
+            transition: transform 0.2s, box-shadow 0.2s;
+            cursor: pointer;
+        }
+        .pathway-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.1);
+        }
+        @media print {
+            .no-print { display: none !important; }
+            .screen { display: block !important; }
+            body { background: white; }
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+    <!-- ========== SCREEN: LANDING ========== -->
+    <div id="screen-landing" class="screen active">
+        <div class="container mx-auto p-4 sm:p-6 md:p-8 max-w-4xl">
+            <div class="bg-white shadow-lg rounded-2xl overflow-hidden">
+                <div class="bg-indigo-600 text-white p-8 sm:p-10 text-center">
+                    <h1 class="text-3xl sm:text-4xl font-bold">Metacognitive Awareness Inventory</h1>
+                    <p class="mt-3 text-indigo-200 text-lg">Understand how you think about your own learning</p>
+                    <p class="mt-1 text-indigo-300 text-sm">Adapted from Schraw & Dennison (1994) by Andy Parra-Martinez, PhD</p>
+                </div>
+                <div class="p-6 sm:p-10">
+                    <p class="text-center text-gray-600 mb-8">Choose how you'd like to take the inventory:</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Pathway 1 -->
+                        <div class="pathway-card bg-white border-2 border-indigo-200 rounded-xl p-6 text-center" onclick="startPathway(1)">
+                            <div class="w-16 h-16 bg-indigo-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <svg class="w-8 h-8 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                                </svg>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-900 mb-2">Individual Assessment</h3>
+                            <p class="text-gray-500 text-sm mb-4">One-time anonymous survey with personalized feedback and AI-powered study recommendations.</p>
+                            <span class="inline-block bg-indigo-600 text-white font-semibold py-2 px-6 rounded-lg text-sm">Get Started</span>
+                        </div>
+                        <!-- Pathway 2 -->
+                        <div class="pathway-card bg-white border-2 border-teal-200 rounded-xl p-6 text-center" onclick="startPathway(2)">
+                            <div class="w-16 h-16 bg-teal-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <svg class="w-8 h-8 text-teal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+                                </svg>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-900 mb-2">Course-Based Assessment</h3>
+                            <p class="text-gray-500 text-sm mb-4">Track your metacognitive growth across a semester with your class. Includes a personalized module prep planner.</p>
+                            <span class="inline-block bg-teal-600 text-white font-semibold py-2 px-6 rounded-lg text-sm">Log In to Your Course</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== SCREEN: IRB CONSENT (Pathway 1) ========== -->
+    <div id="screen-irb-consent" class="screen">
+        <div class="container mx-auto p-4 sm:p-6 md:p-8 max-w-3xl">
+            <div class="bg-white shadow-lg rounded-2xl overflow-hidden">
+                <div class="bg-indigo-600 text-white p-6 sm:p-8">
+                    <h1 class="text-2xl font-bold">Informed Consent</h1>
+                    <p class="mt-1 text-indigo-200 text-sm">Please read the following before proceeding</p>
+                </div>
+                <div class="p-6 sm:p-8">
+                    <div class="prose prose-sm max-w-none bg-gray-50 border border-gray-200 rounded-lg p-6 mb-6 max-h-96 overflow-y-auto">
+                        <p>You are invited to participate in a survey about your perceptions of use of metacognitive strategies. This questionnaire is based on the Metacognitive Awareness Inventory by Schraw, G., & Dennison, R. S. (1994).</p>
+                        <p class="mt-4"><strong>Purpose:</strong> To understand your use of metacognitive strategies in learning contexts.</p>
+                        <p class="mt-4"><strong>What to expect:</strong> You will answer 52 questions across 5 dimensions using True/False scale. The survey takes approximately 5-8 minutes.</p>
+                        <p class="mt-4"><strong>Privacy:</strong> Your responses are collected anonymously. No personally identifiable information is recorded. Aggregate data may be used for research and educational improvement purposes.</p>
+                        <p class="mt-4"><strong>Voluntary:</strong> Your participation is completely voluntary. You may withdraw at any time by closing the browser window.</p>
+                    </div>
+                    <div class="flex flex-col sm:flex-row gap-3">
+                        <button onclick="acceptConsent()" class="flex-1 bg-indigo-600 text-white font-bold py-3 px-6 rounded-lg hover:bg-indigo-700 transition-colors">
+                            I Agree & Continue
+                        </button>
+                        <button onclick="declineConsent()" class="flex-1 bg-gray-200 text-gray-700 font-bold py-3 px-6 rounded-lg hover:bg-gray-300 transition-colors">
+                            I Do Not Agree
+                        </button>
+                    </div>
+                    <p id="consent-declined-msg" class="text-center mt-3 text-sm text-red-500 hidden">You must agree to the consent to proceed. You have been returned to the main page.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== SCREEN: DEMOGRAPHICS (Pathway 1) ========== -->
+    <div id="screen-demographics" class="screen">
+        <div class="container mx-auto p-4 sm:p-6 md:p-8 max-w-3xl">
+            <div class="bg-white shadow-lg rounded-2xl overflow-hidden">
+                <div class="bg-indigo-600 text-white p-6 sm:p-8">
+                    <h1 class="text-2xl font-bold">Demographics</h1>
+                    <p class="mt-1 text-indigo-200 text-sm">This information is collected anonymously for research purposes</p>
+                </div>
+                <form id="demographics-form" class="p-6 sm:p-8 space-y-5">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Age Range</label>
+                        <select name="age" required class="w-full p-3 border border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500">
+                            <option value="">Select...</option>
+                            <option value="18-20">18-20</option>
+                            <option value="21-23">21-23</option>
+                            <option value="24-26">24-26</option>
+                            <option value="27-30">27-30</option>
+                            <option value="31+">31+</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Gender</label>
+                        <select name="gender" required class="w-full p-3 border border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500">
+                            <option value="">Select...</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Non-binary">Non-binary</option>
+                            <option value="Prefer not to say">Prefer not to say</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Race / Ethnicity <span class="text-gray-400 text-xs">(select all that apply)</span></label>
+                        <div class="space-y-2">
+                            <label class="flex items-center"><input type="checkbox" name="ethnicity" value="White" class="rounded border-gray-300 text-indigo-600 mr-2"> White</label>
+                            <label class="flex items-center"><input type="checkbox" name="ethnicity" value="Black/African American" class="rounded border-gray-300 text-indigo-600 mr-2"> Black / African American</label>
+                            <label class="flex items-center"><input type="checkbox" name="ethnicity" value="Hispanic/Latino" class="rounded border-gray-300 text-indigo-600 mr-2"> Hispanic / Latino</label>
+                            <label class="flex items-center"><input type="checkbox" name="ethnicity" value="Asian" class="rounded border-gray-300 text-indigo-600 mr-2"> Asian</label>
+                            <label class="flex items-center"><input type="checkbox" name="ethnicity" value="Native American" class="rounded border-gray-300 text-indigo-600 mr-2"> Native American</label>
+                            <label class="flex items-center"><input type="checkbox" name="ethnicity" value="Pacific Islander" class="rounded border-gray-300 text-indigo-600 mr-2"> Pacific Islander</label>
+                            <label class="flex items-center"><input type="checkbox" name="ethnicity" value="Other" class="rounded border-gray-300 text-indigo-600 mr-2"> Other</label>
+                            <label class="flex items-center"><input type="checkbox" name="ethnicity" value="Prefer not to say" class="rounded border-gray-300 text-indigo-600 mr-2"> Prefer not to say</label>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Academic Classification</label>
+                        <select name="classification" required class="w-full p-3 border border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500">
+                            <option value="">Select...</option>
+                            <option value="Freshman">Freshman</option>
+                            <option value="Sophomore">Sophomore</option>
+                            <option value="Junior">Junior</option>
+                            <option value="Senior">Senior</option>
+                            <option value="Graduate">Graduate</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Major / Field of Study</label>
+                        <input type="text" name="major" required class="w-full p-3 border border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500" placeholder="e.g., Psychology, Engineering">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">GPA Range</label>
+                        <select name="gpa" required class="w-full p-3 border border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500">
+                            <option value="">Select...</option>
+                            <option value="Below 2.0">Below 2.0</option>
+                            <option value="2.0-2.49">2.0 - 2.49</option>
+                            <option value="2.5-2.99">2.5 - 2.99</option>
+                            <option value="3.0-3.49">3.0 - 3.49</option>
+                            <option value="3.5-4.0">3.5 - 4.0</option>
+                            <option value="Prefer not to say">Prefer not to say</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Do you have prior experience with metacognitive strategies?</label>
+                        <div class="flex items-center space-x-6">
+                            <label class="flex items-center"><input type="radio" name="priorExperience" value="Yes" class="form-radio" required> <span class="ml-2">Yes</span></label>
+                            <label class="flex items-center"><input type="radio" name="priorExperience" value="No" class="form-radio"> <span class="ml-2">No</span></label>
+                            <label class="flex items-center"><input type="radio" name="priorExperience" value="Not sure" class="form-radio"> <span class="ml-2">Not sure</span></label>
+                        </div>
+                    </div>
+                    <div class="pt-4 border-t">
+                        <button type="submit" class="w-full bg-indigo-600 text-white font-bold py-3 px-6 rounded-lg hover:bg-indigo-700 transition-colors text-lg">
+                            Continue to Survey
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== SCREEN: LOGIN (Pathway 2) ========== -->
+    <div id="screen-login" class="screen">
+        <div class="container mx-auto p-4 sm:p-6 md:p-8 max-w-lg">
+            <div class="bg-white shadow-lg rounded-2xl overflow-hidden">
+                <div class="bg-teal-600 text-white p-6 sm:p-8">
+                    <h1 class="text-2xl font-bold">Course Login</h1>
+                    <p class="mt-1 text-teal-200 text-sm">Enter your course code and student ID to continue</p>
+                </div>
+                <div class="p-6 sm:p-8 space-y-5">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Course Code</label>
+                        <input type="text" id="login-course-code" placeholder="e.g., EPY3143-S26" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-teal-500 focus:border-teal-500 uppercase" required>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Student ID</label>
+                        <input type="text" id="login-student-id" placeholder="e.g., 123456789" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-teal-500 focus:border-teal-500" required>
+                    </div>
+                    <p id="login-error" class="text-sm text-red-500 hidden"></p>
+                    <button id="login-btn" onclick="handleLogin()" class="w-full bg-teal-600 text-white font-bold py-3 px-6 rounded-lg hover:bg-teal-700 transition-colors text-lg">
+                        Enter
+                    </button>
+                    <button onclick="navigateTo('landing')" class="w-full text-gray-500 text-sm hover:text-gray-700 transition-colors">
+                        &larr; Back to Home
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== SCREEN: SURVEY (Shared) ========== -->
+    <div id="screen-survey" class="screen">
+        <div class="container mx-auto p-4 sm:p-6 md:p-8 max-w-4xl">
+            <div class="bg-white shadow-lg rounded-2xl">
+                <!-- Header -->
+                <div id="survey-header" class="bg-indigo-600 text-white p-6 sm:p-8 rounded-t-2xl">
+                    <h1 class="text-3xl font-bold">Metacognitive Awareness Inventory (MAI)</h1>
+                    <h2 class="text-lg mt-2">Adapted for EPY 3143 by Andy Parra-Martinez, PhD</h2>
+                    <p class="mt-2 text-indigo-200">Think of yourself as a learner and read each statement carefully. Consider if the statement is generally true or false for you.</p>
+                </div>
+
+                <!-- Form -->
+                <form id="mai-form" class="p-6 sm:p-8 space-y-8">
+                    <!-- Questions -->
+                    <div id="questions-container" class="space-y-6"></div>
+
+                    <!-- Submit -->
+                    <div class="pt-6 border-t border-gray-200">
+                        <button type="submit" id="submit-button" class="w-full bg-indigo-600 text-white font-bold py-3 px-6 rounded-lg hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition-colors duration-300 text-lg">
+                            Calculate My Score & Get Feedback
+                        </button>
+                        <p id="submission-status" class="text-center mt-2 text-sm text-gray-500"></p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== SCREEN: RESULTS (Shared) ========== -->
+    <div id="screen-results" class="screen">
+        <div class="container mx-auto p-4 sm:p-6 md:p-8 max-w-3xl">
+            <div class="bg-white shadow-lg rounded-2xl">
+                <div class="p-6 sm:p-8">
+                    <!-- Results Header -->
+                    <div class="flex justify-between items-center pb-4 border-b">
+                        <h2 class="text-2xl font-bold text-gray-900">Your Metacognitive Profile</h2>
+                        <button onclick="window.print()" class="no-print text-sm text-gray-500 hover:text-gray-700 border border-gray-300 rounded-lg px-3 py-1">Print / Save PDF</button>
+                    </div>
+
+                    <!-- Radar Chart -->
+                    <div class="mt-6">
+                        <h3 class="text-base font-semibold text-gray-700 mb-3">Visual Profile</h3>
+                        <div class="max-w-sm mx-auto">
+                            <canvas id="radar-chart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Main Results Content -->
+                    <div id="results-content" class="mt-6 space-y-6"></div>
+
+                    <!-- Reflection (Pathway 1 only) -->
+                    <div id="reflection-section" class="mt-8 border-t pt-6">
+                        <h3 class="text-base font-semibold text-gray-700 mb-1">Personal Reflection</h3>
+                        <p class="text-sm text-gray-500 mb-2">Based on your results, what is one thing you will change about how you study or use AI tools this semester?</p>
+                        <textarea id="reflection-input" rows="3" placeholder="Write your reflection here..." class="w-full p-3 border border-gray-300 rounded-lg text-sm focus:ring-indigo-500 focus:border-indigo-500 resize-none"></textarea>
+                        <div class="flex items-center gap-3 mt-2 no-print">
+                            <button onclick="submitReflection()" class="bg-teal-600 text-white text-sm font-medium py-2 px-4 rounded-lg hover:bg-teal-700">Submit Reflection</button>
+                            <p id="reflection-status" class="text-xs text-gray-500"></p>
+                        </div>
+                    </div>
+
+                    <!-- Results Footer -->
+                    <div id="results-footer" class="mt-6 text-center border-t pt-6 no-print"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== SCREEN: DASHBOARD (Pathway 2 Return Visit) ========== -->
+    <div id="screen-dashboard" class="screen">
+        <div class="container mx-auto p-4 sm:p-6 md:p-8 max-w-4xl">
+            <div class="bg-white shadow-lg rounded-2xl overflow-hidden">
+                <div class="bg-teal-600 text-white p-6 sm:p-8">
+                    <h1 class="text-2xl font-bold">Welcome Back!</h1>
+                    <p id="dashboard-course-name" class="mt-1 text-teal-200 text-sm"></p>
+                </div>
+                <div class="p-6 sm:p-8 space-y-8">
+
+                    <!-- Growth Chart -->
+                    <div>
+                        <h3 class="text-lg font-bold text-gray-900 mb-1">Your Metacognitive Growth</h3>
+                        <p class="text-sm text-gray-500 mb-4">Compare your initial assessment with your most recent results.</p>
+                        <div class="max-w-md mx-auto">
+                            <canvas id="growth-radar-chart"></canvas>
+                        </div>
+                        <div id="growth-summary" class="mt-4 text-sm text-gray-600 text-center"></div>
+                    </div>
+
+                    <hr class="border-gray-200">
+
+                    <!-- Module Prep Planner -->
+                    <div>
+                        <h3 class="text-lg font-bold text-gray-900 mb-1">Module Prep Planner</h3>
+                        <p class="text-sm text-gray-500 mb-4">Get personalized study strategies based on your metacognitive profile and upcoming work.</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Upcoming Module</label>
+                                <select id="planner-module" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-teal-500 focus:border-teal-500">
+                                    <option value="">Loading modules...</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Type of Work</label>
+                                <select id="planner-task-type" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-teal-500 focus:border-teal-500">
+                                    <option value="">Select task type...</option>
+                                    <option value="Reading heavy">Reading heavy</option>
+                                    <option value="Problem-solving">Problem-solving</option>
+                                    <option value="Writing/essay">Writing / Essay</option>
+                                    <option value="Lab/hands-on">Lab / Hands-on</option>
+                                    <option value="Exam prep">Exam prep</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button onclick="generatePrepPlan()" class="bg-teal-600 text-white font-semibold py-2 px-6 rounded-lg hover:bg-teal-700 transition-colors">
+                            Generate My Prep Plan
+                        </button>
+                        <div id="prep-plan-output" class="mt-6 hidden"></div>
+                    </div>
+
+                    <hr class="border-gray-200">
+
+                    <!-- Retake Option -->
+                    <div class="text-center">
+                        <h3 class="text-lg font-bold text-gray-900 mb-2">Retake the MAI Survey</h3>
+                        <p class="text-sm text-gray-500 mb-4">Track your progress by completing the inventory again.</p>
+                        <button onclick="startRetake()" class="bg-indigo-600 text-white font-semibold py-2 px-6 rounded-lg hover:bg-indigo-700 transition-colors">
+                            Retake MAI Survey
+                        </button>
+                    </div>
+
+                    <div class="text-center pt-4 border-t">
+                        <button onclick="navigateTo('landing')" class="text-gray-500 text-sm hover:text-gray-700">&larr; Back to Home</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== JAVASCRIPT ========== -->
+    <script>
+        // ===== Configuration =====
+        const SCRIPT_URL = CONFIG.SCRIPT_URL;
+
+        // ===== Application State =====
+        const appState = {
+            currentScreen: 'landing',
+            pathway: null,
+            // Pathway 1
+            demographics: {},
+            irbConsent: false,
+            // Pathway 2
+            courseCode: '',
+            studentId: '',
+            courseName: '',
+            isReturnVisit: false,
+            priorScores: null,
+            attemptNumber: 1,
+            // Shared
+            currentScores: null,
+            categoryTotals: null,
+            answers: {},
+            reflectionSubmitted: false
+        };
+
+        let radarChartInstance = null;
+        let growthChartInstance = null;
+
+        // ===== Screen Navigation =====
+        function navigateTo(screenId) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            const target = document.getElementById('screen-' + screenId);
+            if (target) {
+                target.classList.add('active');
+                appState.currentScreen = screenId;
+                window.scrollTo(0, 0);
+            }
+        }
+
+        // ===== Landing Page Actions =====
+        function startPathway(pathway) {
+            appState.pathway = pathway;
+            if (pathway === 1) {
+                navigateTo('irb-consent');
+            } else {
+                navigateTo('login');
+            }
+        }
+
+        // ===== Pathway 1: Consent =====
+        function acceptConsent() {
+            appState.irbConsent = true;
+            navigateTo('demographics');
+        }
+
+        function declineConsent() {
+            appState.irbConsent = false;
+            navigateTo('landing');
+            // Briefly show a message (optional: could use a toast)
+        }
+
+        // ===== Pathway 1: Demographics =====
+        document.getElementById('demographics-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const form = e.target;
+            const ethnicityChecked = form.querySelectorAll('input[name="ethnicity"]:checked');
+            appState.demographics = {
+                age: form.age.value,
+                gender: form.gender.value,
+                ethnicity: Array.from(ethnicityChecked).map(cb => cb.value),
+                classification: form.classification.value,
+                major: form.major.value,
+                gpa: form.gpa.value,
+                priorExperience: form.priorExperience.value
+            };
+            navigateTo('survey');
+        });
+
+        // ===== Pathway 2: Login =====
+        async function handleLogin() {
+            const courseCode = document.getElementById('login-course-code').value.trim().toUpperCase();
+            const studentId = document.getElementById('login-student-id').value.trim();
+            const errorEl = document.getElementById('login-error');
+            const loginBtn = document.getElementById('login-btn');
+
+            if (!courseCode || !studentId) {
+                errorEl.textContent = 'Please enter both course code and student ID.';
+                errorEl.classList.remove('hidden');
+                return;
+            }
+
+            errorEl.classList.add('hidden');
+            loginBtn.disabled = true;
+            loginBtn.textContent = 'Validating...';
+
+            try {
+                const url = `${SCRIPT_URL}?action=validateStudent&courseCode=${encodeURIComponent(courseCode)}&studentId=${encodeURIComponent(studentId)}`;
+                const response = await fetch(url);
+                const result = await response.json();
+
+                if (!result.valid) {
+                    errorEl.textContent = result.message || 'Invalid course code. Please check with your instructor.';
+                    errorEl.classList.remove('hidden');
+                    return;
+                }
+
+                appState.courseCode = courseCode;
+                appState.studentId = studentId;
+                appState.courseName = result.courseName || courseCode;
+                appState.isReturnVisit = result.isReturnVisit || false;
+                appState.priorScores = result.priorScores || null;
+                appState.attemptNumber = (result.attemptCount || 0) + 1;
+
+                if (appState.isReturnVisit) {
+                    loadDashboard();
+                    navigateTo('dashboard');
+                } else {
+                    // Update survey header for pathway 2
+                    document.getElementById('survey-header').className = 'bg-teal-600 text-white p-6 sm:p-8 rounded-t-2xl';
+                    navigateTo('survey');
+                }
+            } catch (err) {
+                errorEl.textContent = 'Could not connect to the server. Please try again.';
+                errorEl.classList.remove('hidden');
+            } finally {
+                loginBtn.disabled = false;
+                loginBtn.textContent = 'Enter';
+            }
+        }
+
+        // ===== Questions Data =====
+        const questions = [
+            // Knowledge about Cognition
+            { "q": "5. I understand my intellectual strengths and weaknesses.", "category": "Declarative Knowledge" },
+            { "q": "10. I know what kind of information is most important to learn.", "category": "Declarative Knowledge" },
+            { "q": "12. I am good at organizing information.", "category": "Declarative Knowledge" },
+            { "q": "16. I know what the teacher expects me to learn.", "category": "Declarative Knowledge" },
+            { "q": "17. I am good at remembering information.", "category": "Declarative Knowledge" },
+            { "q": "20. I have control over how well I learn.", "category": "Declarative Knowledge" },
+            { "q": "32. I am a good judge of how well I understand something.", "category": "Declarative Knowledge" },
+            { "q": "46. I learn more when I am interested in the topic.", "category": "Declarative Knowledge" },
+            { "q": "3. I try to use strategies that have worked in the past.", "category": "Procedural Knowledge" },
+            { "q": "14. I have a specific purpose for each strategy I use.", "category": "Procedural Knowledge" },
+            { "q": "27. I am aware of what strategies I use when I study.", "category": "Procedural Knowledge" },
+            { "q": "33. I find myself using helpful learning strategies automatically.", "category": "Procedural Knowledge" },
+            { "q": "15. I learn best when I know something about the topic.", "category": "Conditional Knowledge" },
+            { "q": "18. I use different learning strategies depending on the situation.", "category": "Conditional Knowledge" },
+            { "q": "26. I can motivate myself to learn when I need to.", "category": "Conditional Knowledge" },
+            { "q": "29. I use my intellectual strengths to compensate for my weaknesses.", "category": "Conditional Knowledge" },
+            { "q": "35. I know when each strategy I use will be most effective.", "category": "Conditional Knowledge" },
+            // Regulation of Cognition
+            { "q": "4. I pace myself while learning in order to have enough time.", "category": "Planning" },
+            { "q": "6. I think about what I really need to learn before I begin a task.", "category": "Planning" },
+            { "q": "8. I set specific goals before I begin a task.", "category": "Planning" },
+            { "q": "22. I ask myself questions about the material before I begin.", "category": "Planning" },
+            { "q": "23. I think of several ways to solve a problem and choose the best one.", "category": "Planning" },
+            { "q": "42. I read instructions carefully before I begin a task.", "category": "Planning" },
+            { "q": "45. I organize my time to best accomplish my goals.", "category": "Planning" },
+            { "q": "9. I slow down when I encounter important information.", "category": "Information Management" },
+            { "q": "13. I consciously focus my attention on important information.", "category": "Information Management" },
+            { "q": "30. I focus on the meaning and significance of new information.", "category": "Information Management" },
+            { "q": "31. I create my own examples to make information more meaningful.", "category": "Information Management" },
+            { "q": "37. I draw pictures or diagrams to help me understand while learning.", "category": "Information Management" },
+            { "q": "39. I try to translate new information into my own words.", "category": "Information Management" },
+            { "q": "41. I use the organizational structure of the text to help me learn.", "category": "Information Management" },
+            { "q": "43. I ask myself if what I'm reading is related to what I already know.", "category": "Information Management" },
+            { "q": "47. I try to break studying down into smaller steps.", "category": "Information Management" },
+            { "q": "48. I focus on overall meaning rather than specifics.", "category": "Information Management" },
+            { "q": "1. I ask myself periodically if I am meeting my goals.", "category": "Comprehension Monitoring" },
+            { "q": "2. I consider several alternatives to a problem before I answer.", "category": "Comprehension Monitoring" },
+            { "q": "11. I ask myself if I have considered all options when solving a problem.", "category": "Comprehension Monitoring" },
+            { "q": "21. I periodically review to help me understand important relationships.", "category": "Comprehension Monitoring" },
+            { "q": "28. I find myself analyzing the usefulness of strategies while I study.", "category": "Comprehension Monitoring" },
+            { "q": "34. I find myself pausing regularly to check my comprehension.", "category": "Comprehension Monitoring" },
+            { "q": "49. I ask myself questions about how well I am doing while I am learning something new.", "category": "Comprehension Monitoring" },
+            { "q": "25. I ask others for help when I don't understand something.", "category": "Debugging Strategies" },
+            { "q": "40. I change strategies when I fail to understand.", "category": "Debugging Strategies" },
+            { "q": "44. I reevaluate my assumptions when I get confused.", "category": "Debugging Strategies" },
+            { "q": "51. I stop and go back over new information that is not clear.", "category": "Debugging Strategies" },
+            { "q": "52. I stop and reread when I get confused.", "category": "Debugging Strategies" },
+            { "q": "7. I know how well I did once I finish a test.", "category": "Evaluation" },
+            { "q": "19. I ask myself if there was an easier way to do things after I finish a task.", "category": "Evaluation" },
+            { "q": "24. I summarize what I've learned after I finish.", "category": "Evaluation" },
+            { "q": "36. I ask myself how well I accomplish my goals once I'm finished.", "category": "Evaluation" },
+            { "q": "38. I ask myself if I have considered all options after I solve a problem.", "category": "Evaluation" },
+            { "q": "50. I ask myself if I learned as much as I could have once I finish a task.", "category": "Evaluation" }
+        ];
+
+        // ===== Category Config =====
+        const categoryBorderColor = {
+            "Declarative Knowledge":    "border-indigo-400",
+            "Procedural Knowledge":     "border-violet-400",
+            "Conditional Knowledge":    "border-purple-400",
+            "Planning":                 "border-teal-400",
+            "Information Management":   "border-cyan-400",
+            "Comprehension Monitoring": "border-green-400",
+            "Debugging Strategies":     "border-amber-400",
+            "Evaluation":               "border-orange-400"
+        };
+
+        const knowledgeCategories = ["Declarative Knowledge", "Procedural Knowledge", "Conditional Knowledge"];
+        const regulationCategories = ["Planning", "Information Management", "Comprehension Monitoring", "Debugging Strategies", "Evaluation"];
+        const categoryOrder = [
+            'Declarative Knowledge', 'Procedural Knowledge', 'Conditional Knowledge',
+            'Planning', 'Information Management', 'Comprehension Monitoring',
+            'Debugging Strategies', 'Evaluation'
+        ];
+        const categoryLabels = ['Declarative', 'Procedural', 'Conditional', 'Planning', 'Info Mgmt', 'Monitoring', 'Debugging', 'Evaluation'];
+
+        // ===== Feedback System =====
+        const feedbackSystem = {
+            "Declarative Knowledge": {
+                description: "Knowing 'about' things: your skills, intellectual resources, and abilities as a learner.",
+                high: {
+                    strategy: "You have strong awareness of your personal learning strengths and weaknesses. This foundation helps you select appropriate strategies from the start.",
+                    ai_prompt: "Use AI to go deeper: 'I know I'm strong at [X] but weak at [Y]. Design a study plan that leans on my strengths while systematically building the weak area.'"
+                },
+                medium: {
+                    strategy: "You have some awareness of your learning profile. Try to be more explicit about what you know and don't know before starting a task.",
+                    ai_prompt: "Ask an AI: 'Quiz me on [topic] for 5 minutes, then tell me which concepts I seem confident about and which I'm shaky on based on my answers.'"
+                },
+                low: {
+                    strategy: "Spend time reflecting on past assignments. What came easily? What was difficult? Identifying your strengths helps you leverage them and target weak spots.",
+                    ai_prompt: "Try this prompt: 'I'm about to study [subject]. Ask me 5 diagnostic questions, then give me an honest assessment of where my gaps are.'"
+                }
+            },
+            "Procedural Knowledge": {
+                description: "Knowing 'how' to do things: implementing learning procedures and strategies.",
+                high: {
+                    strategy: "You are well-versed in using various learning strategies and apply them effectively. You have a solid toolkit of learning techniques.",
+                    ai_prompt: "Challenge yourself: 'I already use [strategy]. Suggest 2-3 advanced variations I might not have tried for learning [type of material].'"
+                },
+                medium: {
+                    strategy: "You use some strategies but could expand your toolkit. When you learn a new study method, practice it intentionally on your next assignment.",
+                    ai_prompt: "Ask an AI: 'What are the 5 most research-backed study strategies for [your subject]? Give me a one-paragraph description of how to use each one.'"
+                },
+                low: {
+                    strategy: "Don't just re-read notes. Explore active strategies: summarizing in your own words, creating flashcards, or explaining the concept aloud as if teaching someone.",
+                    ai_prompt: "Try: 'Teach me how to use the Feynman Technique step by step for learning [concept I'm struggling with]. Then walk me through the first step together.'"
+                }
+            },
+            "Conditional Knowledge": {
+                description: "Knowing 'when' and 'why' to use certain strategies.",
+                high: {
+                    strategy: "You not only know various strategies but can discern the right time and place to apply each one for maximum effectiveness.",
+                    ai_prompt: "Push further: 'I need to [memorize definitions / understand a complex process / apply a formula]. Recommend the best strategy for each task type and explain why it fits.'"
+                },
+                medium: {
+                    strategy: "Before studying, ask: 'What does this task require - memorization, application, or analysis?' Then pick the strategy that matches the demand.",
+                    ai_prompt: "Ask an AI: 'I have [assignment type] due. What learning strategies are most appropriate for this task, and why are they a good match for this kind of material?'"
+                },
+                low: {
+                    strategy: "It's not enough to know a strategy; you must know when it's appropriate. After every study session, ask: Did my strategy match what the task actually required?",
+                    ai_prompt: "Try: 'I just studied [topic] by re-reading my notes. Based on what you know about learning science, was that the best approach for this material? What should I use instead and why?'"
+                }
+            },
+            "Planning": {
+                description: "Setting goals, allocating resources, and planning before learning.",
+                high: {
+                    strategy: "Your ability to set goals, manage time, and preview tasks before starting sets you up for successful, focused learning sessions.",
+                    ai_prompt: "Level up: 'I have [X] hours to prepare for [exam]. Help me build a session-by-session plan with a specific goal for each block and a brief self-check at the end of each one.'"
+                },
+                medium: {
+                    strategy: "Before beginning a task, always set at least one specific goal and estimate how long each step will realistically take.",
+                    ai_prompt: "Ask an AI: 'I need to complete [assignment] by [date]. Break it into steps with time estimates and build me a realistic daily schedule.'"
+                },
+                low: {
+                    strategy: "Before reading, skim headings and set a goal. For projects, break the work into smaller steps and set a personal deadline for each piece.",
+                    ai_prompt: "Try: 'I have [task] due in [X days] and I tend to procrastinate. Create a structured daily plan with clear checkpoints and a note on what I should do if I fall behind.'"
+                }
+            },
+            "Information Management": {
+                description: "Using strategies to process information more efficiently (organizing, summarizing, elaborating).",
+                high: {
+                    strategy: "Your use of strategies like summarizing, creating examples, and focusing on main ideas enables deep processing of new material.",
+                    ai_prompt: "Push deeper: 'Here is my summary of [concept]. Identify any gaps or misconceptions, then ask me a question that forces me to apply it in a new context.'"
+                },
+                medium: {
+                    strategy: "Instead of just highlighting, try writing brief summaries in the margins or creating a diagram to connect ideas. Engage; don't just mark.",
+                    ai_prompt: "Ask an AI: 'I just read about [topic]. Ask me to explain it in my own words, then give me feedback on what I missed or got wrong.'"
+                },
+                low: {
+                    strategy: "Move from passive to active learning. After each section, paraphrase the key idea, create a personal example, and organize what you learned visually.",
+                    ai_prompt: "Try: 'I'm going to describe [concept] in my own words. Tell me if my understanding is accurate and fill in anything important I left out: [your description here].'"
+                }
+            },
+            "Comprehension Monitoring": {
+                description: "Assessing your own understanding as you learn.",
+                high: {
+                    strategy: "Your habit of checking comprehension as you go helps you catch confusion early and adjust before it compounds.",
+                    ai_prompt: "Use AI as a real-time check: 'After I read each section I'll summarize it for you. Stop me if I misrepresent anything or if my summary is too vague to show real understanding.'"
+                },
+                medium: {
+                    strategy: "Use the 'pause and reflect' technique: after every section, stop and ask yourself, 'Can I explain this without looking at my notes?'",
+                    ai_prompt: "Ask an AI: 'Quiz me on [topic] using 5 questions at three levels - recall, understanding, and application. Tell me after each answer whether I truly understood it or just recalled it.'"
+                },
+                low: {
+                    strategy: "Constantly ask yourself questions while learning: 'Does this make sense? How does this connect to what I already know? Can I give an example right now?'",
+                    ai_prompt: "Try: 'Act as my study partner. Every time I summarize a paragraph to you, ask me one follow-up question to check whether I truly understood it - not just memorized the words.'"
+                }
+            },
+            "Debugging Strategies": {
+                description: "Using strategies to correct comprehension errors when you realize you are confused.",
+                high: {
+                    strategy: "When you get confused, you know how to stop, identify the specific problem, and use targeted strategies to get back on track.",
+                    ai_prompt: "Sharpen your debugging: 'Here's something I keep getting confused about: [concept]. Ask me probing questions to help me find exactly where my understanding breaks down.'"
+                },
+                medium: {
+                    strategy: "When stuck, write out explicitly what you're confused about. Defining the problem clearly often starts solving it. Don't hesitate to ask for help.",
+                    ai_prompt: "Ask an AI: 'I've read about [topic] twice and still don't understand [specific part]. Explain it using an analogy, then check if the analogy makes sense to me by asking a follow-up.'"
+                },
+                low: {
+                    strategy: "Create a 'confusion plan': when you don't understand, you will (1) re-read, (2) look up key terms, (3) ask a peer, (4) ask the instructor. Never push forward while confused.",
+                    ai_prompt: "Try: 'I'm completely lost on [concept]. Start from the very basics, explain it step by step, and pause after each step to ask me if I followed before continuing.'"
+                }
+            },
+            "Evaluation": {
+                description: "Analyzing your performance and strategy effectiveness after learning.",
+                high: {
+                    strategy: "Your ability to evaluate your performance and strategy choices after a task is complete is a major driver of continuous improvement.",
+                    ai_prompt: "Deepen your reflection: 'After my last exam I noticed [what went well / what didn't]. Help me identify whether this was a study strategy problem, a time management issue, or a knowledge gap.'"
+                },
+                medium: {
+                    strategy: "After a test or assignment, spend 10 minutes asking what went well and what you'd do differently. Make this a consistent ritual, not a one-time event.",
+                    ai_prompt: "Ask an AI: 'I just finished [exam/assignment] and felt [confident/uncertain] about [topics]. Help me debrief with 3 questions that reveal whether I truly learned the material or got lucky.'"
+                },
+                low: {
+                    strategy: "After any graded task, ask: Was my study strategy effective? Was it the right strategy for this task? What will I change next time? Focus on process, not just the grade.",
+                    ai_prompt: "Try: 'I just received a [grade] on [assignment]. Walk me through a structured debrief - what study habits likely contributed to this result and what should I change before the next one?'"
+                }
+            }
+        };
+
+        // ===== Module Planner Rules (8 categories x 5 task types) =====
+        const plannerRules = {
+            "Declarative Knowledge": {
+                "Reading heavy": "Before reading, list what you already know about the topic and what you expect to learn. After reading, check: did you fill your knowledge gaps?",
+                "Problem-solving": "Identify which concepts you understand well enough to apply and which ones you need to review before attempting problems.",
+                "Writing/essay": "Before writing, map out the key concepts you need to reference. Note which ones you can explain confidently vs. which need further research.",
+                "Lab/hands-on": "Review the underlying theory before the lab. Identify which procedures you understand the purpose of and which feel unfamiliar.",
+                "Exam prep": "Create a confidence inventory: rate each topic as 'solid', 'shaky', or 'unknown'. Focus study time on the shaky and unknown categories."
+            },
+            "Procedural Knowledge": {
+                "Reading heavy": "Use SQ3R (Survey, Question, Read, Recite, Review) as your reading strategy. Practice each step deliberately.",
+                "Problem-solving": "For each problem type, write out the step-by-step procedure before attempting it. Compare your process to worked examples.",
+                "Writing/essay": "Follow a structured writing process: brainstorm, outline, draft, revise, edit. Don't skip steps even if you feel confident.",
+                "Lab/hands-on": "Walk through the procedure mentally before starting. Identify which steps are familiar and which require careful attention.",
+                "Exam prep": "Practice retrieval: close your notes and try to recall key procedures from memory. Use flashcards for step-by-step processes."
+            },
+            "Conditional Knowledge": {
+                "Reading heavy": "Ask yourself: 'Is this section asking me to memorize facts, understand a process, or evaluate an argument?' Adjust your reading strategy accordingly.",
+                "Problem-solving": "Before each problem, identify what type it is and which strategy matches. Don't use the same approach for every problem.",
+                "Writing/essay": "Match your writing strategy to the prompt type: compare/contrast needs a matrix, argument needs evidence mapping, analysis needs a framework.",
+                "Lab/hands-on": "Consider why each step in the procedure exists. Understanding the 'why' helps you adapt when unexpected results occur.",
+                "Exam prep": "Sort exam topics by type (recall, application, analysis) and use the matching study strategy for each type."
+            },
+            "Planning": {
+                "Reading heavy": "Before you start, skim all headings and set a specific goal for each section. Estimate how long each section will take.",
+                "Problem-solving": "Plan your problem-solving session: how many problems, in what order (easy to hard), and how long per problem before seeking help.",
+                "Writing/essay": "Create a reverse timeline from the due date. Set milestones for research, outline, first draft, revision, and final edit.",
+                "Lab/hands-on": "Read the entire lab procedure before starting. List materials needed and identify potential trouble spots.",
+                "Exam prep": "Create a study schedule breaking material into daily chunks. Prioritize weak areas early when your energy is highest."
+            },
+            "Information Management": {
+                "Reading heavy": "After each section, pause and summarize the key idea in one sentence. Create a concept map connecting sections together.",
+                "Problem-solving": "Organize problems by type or concept. Create a reference sheet of formulas, definitions, and common approaches.",
+                "Writing/essay": "Build an outline with main arguments and supporting evidence before writing. Use color coding to track different themes.",
+                "Lab/hands-on": "Create a quick-reference sheet of key measurements, formulas, and safety protocols before starting.",
+                "Exam prep": "Reorganize your notes by theme rather than by lecture date. Create summary sheets that synthesize across multiple lectures."
+            },
+            "Comprehension Monitoring": {
+                "Reading heavy": "After each page or section, stop and ask: 'Can I explain what I just read without looking?' If not, re-read before moving on.",
+                "Problem-solving": "After solving each problem, check: does my answer make sense? Can I explain why I used each step?",
+                "Writing/essay": "After drafting each paragraph, re-read and ask: 'Does this actually support my thesis? Would a reader follow my logic?'",
+                "Lab/hands-on": "At each step, compare your results to what was expected. If they differ, stop and investigate before proceeding.",
+                "Exam prep": "Use practice tests under timed conditions. After each question, rate your confidence. Review all low-confidence answers."
+            },
+            "Debugging Strategies": {
+                "Reading heavy": "When confused, don't just re-read the same passage. Try: look up key terms, read a different source, or explain the confusing part aloud.",
+                "Problem-solving": "When stuck, identify exactly where you got stuck. Try working backwards from the answer or breaking the problem into smaller sub-problems.",
+                "Writing/essay": "If your argument isn't working, try explaining it to someone (or an AI). Often the verbal explanation reveals where the logic breaks down.",
+                "Lab/hands-on": "If results are unexpected, systematically check each variable. Change one thing at a time and document what happens.",
+                "Exam prep": "For topics you keep getting wrong, try a completely different study method. If re-reading isn't working, try teaching it or drawing it."
+            },
+            "Evaluation": {
+                "Reading heavy": "After finishing, ask: 'What did I learn? What's still unclear? Was my reading strategy effective for this material?'",
+                "Problem-solving": "After completing a problem set, review: which types did I get right easily? Which took multiple attempts? What strategy worked best?",
+                "Writing/essay": "After submitting, reflect: was my process efficient? Did I leave enough time for revision? What would I do differently next time?",
+                "Lab/hands-on": "After the lab, evaluate: did I understand what happened and why? Could I explain the results to someone else?",
+                "Exam prep": "After the exam, debrief: which study strategies paid off? Which topics surprised you? Update your approach for the next exam."
+            }
+        };
+
+        // ===== Render Questions =====
+        const questionsContainer = document.getElementById('questions-container');
+
+        const knowledgeQuestions = questions.filter(q => knowledgeCategories.includes(q.category));
+        const regulationQuestions = questions.filter(q => regulationCategories.includes(q.category));
+        const sortFn = (a, b) => parseInt(a.q.split('.')[0]) - parseInt(b.q.split('.')[0]);
+        knowledgeQuestions.sort(sortFn);
+        regulationQuestions.sort(sortFn);
+
+        const renderQuestionSet = (questionArray) => {
+            let currentCategory = "";
+            questionArray.forEach(item => {
+                const qNum = item.q.split('.')[0];
+                const qText = item.q.substring(item.q.indexOf('.') + 1).trim();
+                if (item.category !== currentCategory) {
+                    if (currentCategory !== "") questionsContainer.innerHTML += `<hr class="my-6 border-gray-200">`;
+                    currentCategory = item.category;
+                }
+                const borderColor = categoryBorderColor[item.category] || "border-gray-300";
+                questionsContainer.innerHTML += `
+                    <div class="p-4 bg-gray-50 rounded-lg border border-gray-200 border-l-4 ${borderColor}">
+                        <p class="font-medium text-gray-800">${qNum}. ${qText}</p>
+                        <div class="mt-3 flex items-center space-x-6">
+                            <label class="flex items-center cursor-pointer">
+                                <input type="radio" name="q${qNum}" value="true" class="form-radio" required>
+                                <span class="ml-2 text-gray-700">True</span>
+                            </label>
+                            <label class="flex items-center cursor-pointer">
+                                <input type="radio" name="q${qNum}" value="false" class="form-radio" required>
+                                <span class="ml-2 text-gray-700">False</span>
+                            </label>
+                        </div>
+                    </div>`;
+            });
+        };
+
+        questionsContainer.innerHTML += `<div class="pb-4 border-b-2 border-indigo-500 mb-4">
+            <h2 class="text-2xl font-bold text-indigo-700">Part 1: Knowledge About Cognition</h2>
+            <p class="text-gray-600 mt-1">This section assesses your awareness of your own cognitive strengths, weaknesses, and the strategies you know.</p>
+        </div>`;
+        renderQuestionSet(knowledgeQuestions);
+
+        questionsContainer.innerHTML += `<div class="pb-4 border-b-2 border-teal-500 mt-12 mb-4">
+            <h2 class="text-2xl font-bold text-teal-700">Part 2: Regulation of Cognition</h2>
+            <p class="text-gray-600 mt-1">This section assesses how you manage your learning through planning, monitoring, and evaluation.</p>
+        </div>`;
+        renderQuestionSet(regulationQuestions);
+
+        // ===== Form Submission =====
+        document.getElementById('mai-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const submitButton = document.getElementById('submit-button');
+            const statusMessage = document.getElementById('submission-status');
+            submitButton.disabled = true;
+            submitButton.textContent = 'Calculating & Submitting...';
+            statusMessage.textContent = '';
+
+            const formData = new FormData(e.target);
+            const answers = {};
+            for (let [key, value] of formData.entries()) {
+                if (key.startsWith('q')) answers[key.substring(1)] = value;
+            }
+
+            const scores = {};
+            const categoryTotals = {};
+            questions.forEach(item => {
+                const qNum = item.q.split('.')[0];
+                const category = item.category;
+                if (!scores[category]) { scores[category] = 0; categoryTotals[category] = 0; }
+                categoryTotals[category]++;
+                if (answers[qNum] === 'true') scores[category]++;
+            });
+
+            appState.currentScores = scores;
+            appState.categoryTotals = categoryTotals;
+            appState.answers = answers;
+
+            // Build payload based on pathway
+            let dataToSubmit;
+            if (appState.pathway === 2) {
+                dataToSubmit = {
+                    pathway: 2,
+                    courseCode: appState.courseCode,
+                    studentId: appState.studentId,
+                    scores: {},
+                    answers: answers,
+                    attempt: appState.attemptNumber
+                };
+            } else {
+                dataToSubmit = {
+                    pathway: 1,
+                    demographics: appState.demographics,
+                    scores: {},
+                    answers: answers,
+                    irbConsent: appState.irbConsent
+                };
+            }
+
+            for (const category in scores) {
+                dataToSubmit.scores[category] = { score: scores[category], total: categoryTotals[category] };
+            }
+
+            fetch(SCRIPT_URL, {
+                method: 'POST', mode: 'no-cors', cache: 'no-cache',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(dataToSubmit)
+            })
+            .then(() => {
+                statusMessage.textContent = 'Your results have been submitted successfully.';
+                statusMessage.style.color = 'green';
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                statusMessage.textContent = 'Could not submit results. Please check your connection or contact your instructor.';
+                statusMessage.style.color = 'red';
+            })
+            .finally(() => {
+                submitButton.disabled = false;
+                submitButton.textContent = 'Calculate My Score & Get Feedback';
+                displayResults(scores, categoryTotals);
+            });
+        });
+
+        // ===== Display Results =====
+        function displayResults(scores, categoryTotals) {
+            const knowledgeScore = (scores['Declarative Knowledge'] || 0) + (scores['Procedural Knowledge'] || 0) + (scores['Conditional Knowledge'] || 0);
+            const knowledgeTotal = (categoryTotals['Declarative Knowledge'] || 0) + (categoryTotals['Procedural Knowledge'] || 0) + (categoryTotals['Conditional Knowledge'] || 0);
+            const regulationScore = (scores['Planning'] || 0) + (scores['Information Management'] || 0) + (scores['Comprehension Monitoring'] || 0) + (scores['Debugging Strategies'] || 0) + (scores['Evaluation'] || 0);
+            const regulationTotal = (categoryTotals['Planning'] || 0) + (categoryTotals['Information Management'] || 0) + (categoryTotals['Comprehension Monitoring'] || 0) + (categoryTotals['Debugging Strategies'] || 0) + (categoryTotals['Evaluation'] || 0);
+
+            const resultsContent = document.getElementById('results-content');
+            resultsContent.innerHTML = `
+                <div class="text-center mb-2">
+                    <p class="text-lg">Thank you for completing the MAI.</p>
+                    <p class="text-gray-500 text-sm">Here is your metacognitive awareness profile with personalized strategy and AI recommendations.</p>
+                </div>`;
+
+            // Focus areas
+            resultsContent.innerHTML += generateFocusAreasHTML(scores, categoryTotals);
+
+            // Part 1
+            resultsContent.innerHTML += generateSectionHeaderHTML('Knowledge About Cognition', knowledgeScore, knowledgeTotal, 'Awareness of your own knowledge, skills, and learning strategies.');
+            for (const cat of knowledgeCategories) {
+                if (scores[cat] !== undefined) resultsContent.innerHTML += generateFeedbackHTML(cat, scores[cat], categoryTotals[cat]);
+            }
+
+            resultsContent.innerHTML += `<hr class="my-4">`;
+
+            // Part 2
+            resultsContent.innerHTML += generateSectionHeaderHTML('Regulation of Cognition', regulationScore, regulationTotal, 'How you manage learning through planning, monitoring, and evaluation.');
+            for (const cat of regulationCategories) {
+                if (scores[cat] !== undefined) resultsContent.innerHTML += generateFeedbackHTML(cat, scores[cat], categoryTotals[cat]);
+            }
+
+            // Render chart
+            renderRadarChart(scores, categoryTotals, 'radar-chart');
+
+            // Configure footer and reflection based on pathway
+            const footer = document.getElementById('results-footer');
+            const reflectionSection = document.getElementById('reflection-section');
+            appState.reflectionSubmitted = false;
+
+            if (appState.pathway === 2) {
+                reflectionSection.classList.add('hidden');
+                footer.innerHTML = `
+                    <button onclick="goToDashboardAfterResults()" class="bg-teal-600 text-white font-bold py-2 px-6 rounded-lg hover:bg-teal-700 transition-colors mr-2">
+                        Go to Dashboard
+                    </button>
+                    <button onclick="navigateTo('landing')" class="bg-gray-200 text-gray-700 font-bold py-2 px-6 rounded-lg hover:bg-gray-300 transition-colors">
+                        Home
+                    </button>`;
+            } else {
+                reflectionSection.classList.remove('hidden');
+                document.getElementById('reflection-input').value = '';
+                document.getElementById('reflection-status').textContent = '';
+                footer.innerHTML = `
+                    <button onclick="tryCloseResults()" class="bg-indigo-600 text-white font-bold py-2 px-6 rounded-lg hover:bg-indigo-700 transition-colors">
+                        Done
+                    </button>`;
+            }
+
+            navigateTo('results');
+        }
+
+        // ===== Pathway 2: After results, go to dashboard =====
+        function goToDashboardAfterResults() {
+            appState.isReturnVisit = true;
+            appState.priorScores = appState.currentScores;
+            loadDashboard();
+            navigateTo('dashboard');
+        }
+
+        function startRetake() {
+            // Reset form
+            document.getElementById('mai-form').reset();
+            document.getElementById('survey-header').className = 'bg-teal-600 text-white p-6 sm:p-8 rounded-t-2xl';
+            appState.attemptNumber++;
+            navigateTo('survey');
+        }
+
+        // ===== Close Results (Pathway 1) =====
+        function tryCloseResults() {
+            if (!appState.reflectionSubmitted) {
+                const confirmed = confirm('You haven\'t submitted your reflection yet. Are you sure you want to close without submitting it?');
+                if (!confirmed) return;
+            }
+            navigateTo('landing');
+        }
+
+        // ===== Focus Areas =====
+        function generateFocusAreasHTML(scores, categoryTotals) {
+            const allCats = Object.keys(scores);
+            const sorted = allCats.sort((a, b) => (scores[a] / categoryTotals[a]) - (scores[b] / categoryTotals[b]));
+            const focusCats = sorted.slice(0, 2);
+
+            const items = focusCats.map(cat => {
+                const pct = Math.round((scores[cat] / categoryTotals[cat]) * 100);
+                const fb = feedbackSystem[cat];
+                const level = pct > 75 ? 'high' : pct >= 40 ? 'medium' : 'low';
+                const promptId = `focus-prompt-${cat.replace(/\s+/g, '-')}`;
+                return `
+                    <div class="mt-3 bg-white border border-amber-200 rounded-lg p-3">
+                        <div class="flex justify-between items-center">
+                            <p class="font-semibold text-amber-900 text-sm">${cat}</p>
+                            <span class="text-xs font-bold text-amber-700 bg-amber-100 px-2 py-0.5 rounded-full">${pct}%</span>
+                        </div>
+                        <p class="text-sm text-gray-700 mt-1">${fb[level].strategy}</p>
+                        <div class="mt-2 ai-prompt-box">
+                            <div class="flex justify-between items-center mb-1">
+                                <p class="text-xs font-semibold text-sky-700 uppercase tracking-wide">AI Prompt to Try</p>
+                                <button class="copy-btn no-print" onclick="copyPrompt('${promptId}', this)">Copy</button>
+                            </div>
+                            <p class="text-sm text-sky-800 italic" id="${promptId}">${fb[level].ai_prompt}</p>
+                        </div>
+                    </div>`;
+            }).join('');
+
+            return `
+                <div class="bg-amber-50 border-2 border-amber-300 rounded-xl p-4">
+                    <h3 class="text-base font-bold text-amber-900">Priority Focus Areas</h3>
+                    <p class="text-xs text-amber-700 mt-0.5">Your two lowest-scoring areas. Addressing these will have the most impact on your learning.</p>
+                    ${items}
+                </div>`;
+        }
+
+        // ===== Section Header =====
+        function generateSectionHeaderHTML(title, score, total, description) {
+            const pct = total > 0 ? Math.round((score / total) * 100) : 0;
+            let bg = 'bg-red-50', text = 'text-red-800', bar = 'bg-red-400';
+            if (pct > 75) { bg = 'bg-green-50'; text = 'text-green-800'; bar = 'bg-green-500'; }
+            else if (pct >= 40) { bg = 'bg-yellow-50'; text = 'text-yellow-800'; bar = 'bg-yellow-400'; }
+            return `
+                <div class="p-4 rounded-lg ${bg}">
+                    <div class="flex justify-between items-center">
+                        <h3 class="text-lg font-bold ${text}">${title}</h3>
+                        <span class="font-bold ${text}">${score}/${total} (${pct}%)</span>
+                    </div>
+                    <div class="w-full bg-white bg-opacity-60 rounded-full h-2 mt-2">
+                        <div class="${bar} h-2 rounded-full transition-all" style="width:${pct}%"></div>
+                    </div>
+                    <p class="text-xs mt-2 ${text}">${description}</p>
+                </div>`;
+        }
+
+        // ===== Per-category Feedback =====
+        function generateFeedbackHTML(category, score, total) {
+            const pct = total > 0 ? Math.round((score / total) * 100) : 0;
+            const fb = feedbackSystem[category];
+            const level = pct > 75 ? 'high' : pct >= 40 ? 'medium' : 'low';
+            const barColor = pct > 75 ? 'bg-green-500' : pct >= 40 ? 'bg-yellow-400' : 'bg-red-400';
+            const promptId = `prompt-${category.replace(/\s+/g, '-')}`;
+            return `
+                <div class="ml-4 pl-4 border-l-4 border-gray-200 space-y-2">
+                    <div class="flex items-center justify-between">
+                        <p class="text-sm font-semibold text-gray-800">${category}</p>
+                        <span class="text-xs font-bold text-gray-500">${score}/${total} &nbsp; ${pct}%</span>
+                    </div>
+                    <div class="w-full bg-gray-200 rounded-full h-1.5">
+                        <div class="${barColor} h-1.5 rounded-full" style="width:${pct}%"></div>
+                    </div>
+                    <p class="text-xs text-gray-400 italic">${fb.description}</p>
+                    <div>
+                        <p class="text-xs font-semibold text-gray-500 uppercase tracking-wide">Strategy</p>
+                        <p class="text-sm text-gray-700 mt-0.5">${fb[level].strategy}</p>
+                    </div>
+                    <div class="ai-prompt-box">
+                        <div class="flex justify-between items-center mb-1">
+                            <p class="text-xs font-semibold text-sky-700 uppercase tracking-wide">Try This AI Prompt</p>
+                            <button class="copy-btn no-print" onclick="copyPrompt('${promptId}', this)">Copy</button>
+                        </div>
+                        <p class="text-sm text-sky-800 italic" id="${promptId}">${fb[level].ai_prompt}</p>
+                    </div>
+                </div>`;
+        }
+
+        // ===== Radar Chart =====
+        function renderRadarChart(scores, categoryTotals, canvasId, priorScores) {
+            const canvas = document.getElementById(canvasId);
+            if (!canvas) return;
+
+            // Destroy existing chart on this canvas
+            if (canvasId === 'radar-chart' && radarChartInstance) {
+                radarChartInstance.destroy();
+                radarChartInstance = null;
+            }
+            if (canvasId === 'growth-radar-chart' && growthChartInstance) {
+                growthChartInstance.destroy();
+                growthChartInstance = null;
+            }
+
+            const data = categoryOrder.map(cat =>
+                scores[cat] && categoryTotals[cat] ? Math.round((scores[cat] / categoryTotals[cat]) * 100) : 0
+            );
+
+            const datasets = [{
+                label: priorScores ? 'Latest (%)'  : 'Score (%)',
+                data,
+                backgroundColor: 'rgba(79, 70, 229, 0.15)',
+                borderColor: 'rgba(79, 70, 229, 0.8)',
+                pointBackgroundColor: 'rgba(79, 70, 229, 1)',
+                pointRadius: 4
+            }];
+
+            if (priorScores) {
+                const priorData = categoryOrder.map(cat =>
+                    priorScores[cat] && categoryTotals[cat] ? Math.round((priorScores[cat] / categoryTotals[cat]) * 100) : 0
+                );
+                datasets.unshift({
+                    label: 'Initial (%)',
+                    data: priorData,
+                    backgroundColor: 'rgba(156, 163, 175, 0.1)',
+                    borderColor: 'rgba(156, 163, 175, 0.5)',
+                    borderDash: [5, 5],
+                    pointBackgroundColor: 'rgba(156, 163, 175, 0.8)',
+                    pointRadius: 3
+                });
+            }
+
+            const ctx = canvas.getContext('2d');
+            const chart = new Chart(ctx, {
+                type: 'radar',
+                data: { labels: categoryLabels, datasets },
+                options: {
+                    scales: {
+                        r: {
+                            beginAtZero: true, max: 100,
+                            ticks: { stepSize: 25, font: { size: 9 }, color: '#9ca3af' },
+                            pointLabels: { font: { size: 10 }, color: '#374151' },
+                            grid: { color: '#e5e7eb' }
+                        }
+                    },
+                    plugins: { legend: { display: !!priorScores } }
+                }
+            });
+
+            if (canvasId === 'radar-chart') radarChartInstance = chart;
+            if (canvasId === 'growth-radar-chart') growthChartInstance = chart;
+        }
+
+        // ===== Dashboard =====
+        function loadDashboard() {
+            document.getElementById('dashboard-course-name').textContent = appState.courseName;
+
+            // Render growth chart if we have prior + current scores
+            if (appState.priorScores && appState.currentScores) {
+                renderRadarChart(appState.currentScores, appState.categoryTotals, 'growth-radar-chart', appState.priorScores);
+                generateGrowthSummary();
+            } else if (appState.priorScores) {
+                // Only prior scores (return visit before retake)
+                const totals = {};
+                categoryOrder.forEach(cat => {
+                    totals[cat] = questions.filter(q => q.category === cat).length;
+                });
+                appState.categoryTotals = totals;
+                renderRadarChart(appState.priorScores, totals, 'growth-radar-chart');
+            }
+
+            // Load modules
+            loadModules();
+        }
+
+        function generateGrowthSummary() {
+            const summaryEl = document.getElementById('growth-summary');
+            if (!appState.priorScores || !appState.currentScores || !appState.categoryTotals) {
+                summaryEl.innerHTML = '';
+                return;
+            }
+
+            const improved = [];
+            const declined = [];
+            const same = [];
+
+            categoryOrder.forEach(cat => {
+                const total = appState.categoryTotals[cat] || 1;
+                const priorPct = Math.round(((appState.priorScores[cat] || 0) / total) * 100);
+                const currentPct = Math.round(((appState.currentScores[cat] || 0) / total) * 100);
+                const diff = currentPct - priorPct;
+                const shortName = categoryLabels[categoryOrder.indexOf(cat)];
+                if (diff > 0) improved.push(`${shortName} (+${diff}%)`);
+                else if (diff < 0) declined.push(`${shortName} (${diff}%)`);
+                else same.push(shortName);
+            });
+
+            let html = '';
+            if (improved.length) html += `<p class="text-green-700"><strong>Improved:</strong> ${improved.join(', ')}</p>`;
+            if (declined.length) html += `<p class="text-red-600"><strong>Needs attention:</strong> ${declined.join(', ')}</p>`;
+            if (same.length) html += `<p class="text-gray-500"><strong>Unchanged:</strong> ${same.join(', ')}</p>`;
+            summaryEl.innerHTML = html;
+        }
+
+        // ===== Load Modules from Google Sheets =====
+        async function loadModules() {
+            const select = document.getElementById('planner-module');
+            try {
+                const url = `${SCRIPT_URL}?action=getModules&courseCode=${encodeURIComponent(appState.courseCode)}`;
+                const response = await fetch(url);
+                const result = await response.json();
+                select.innerHTML = '<option value="">Select a module...</option>';
+                if (result.modules && result.modules.length) {
+                    result.modules.forEach(m => {
+                        select.innerHTML += `<option value="${m}">${m}</option>`;
+                    });
+                } else {
+                    select.innerHTML = '<option value="">No modules found for this course</option>';
+                }
+            } catch (err) {
+                select.innerHTML = '<option value="">Could not load modules</option>';
+            }
+        }
+
+        // ===== Generate Prep Plan =====
+        function generatePrepPlan() {
+            const moduleName = document.getElementById('planner-module').value;
+            const taskType = document.getElementById('planner-task-type').value;
+            const output = document.getElementById('prep-plan-output');
+
+            if (!moduleName || !taskType) {
+                output.innerHTML = '<p class="text-red-500 text-sm">Please select both a module and task type.</p>';
+                output.classList.remove('hidden');
+                return;
+            }
+
+            // Get the scores to use (current if available, otherwise prior)
+            const scores = appState.currentScores || appState.priorScores;
+            const totals = appState.categoryTotals;
+            if (!scores || !totals) {
+                output.innerHTML = '<p class="text-red-500 text-sm">No assessment data available. Please take the MAI survey first.</p>';
+                output.classList.remove('hidden');
+                return;
+            }
+
+            // Find 3 lowest-scoring categories
+            const sorted = categoryOrder.slice().sort((a, b) => {
+                const pctA = (scores[a] || 0) / (totals[a] || 1);
+                const pctB = (scores[b] || 0) / (totals[b] || 1);
+                return pctA - pctB;
+            });
+            const weakest3 = sorted.slice(0, 3);
+
+            const strategies = weakest3.map((cat, i) => {
+                const rule = plannerRules[cat]?.[taskType] || "Review your approach to this area before starting.";
+                const fb = feedbackSystem[cat];
+                const pct = Math.round(((scores[cat] || 0) / (totals[cat] || 1)) * 100);
+                const level = pct > 75 ? 'high' : pct >= 40 ? 'medium' : 'low';
+                const aiPrompt = fb[level].ai_prompt;
+                const promptId = `plan-prompt-${i}`;
+
+                return `
+                    <div class="p-4 bg-gray-50 rounded-lg border border-gray-200 mb-3">
+                        <div class="flex items-start gap-3">
+                            <input type="checkbox" class="mt-1 rounded border-gray-300 text-teal-600">
+                            <div class="flex-1">
+                                <div class="flex justify-between items-center">
+                                    <p class="font-semibold text-gray-800 text-sm">${cat}</p>
+                                    <span class="text-xs text-gray-400">${pct}%</span>
+                                </div>
+                                <p class="text-sm text-gray-700 mt-1">${rule}</p>
+                                <div class="mt-2 ai-prompt-box">
+                                    <div class="flex justify-between items-center mb-1">
+                                        <p class="text-xs font-semibold text-sky-700 uppercase tracking-wide">AI Prompt</p>
+                                        <button class="copy-btn no-print" onclick="copyPrompt('${promptId}', this)">Copy</button>
+                                    </div>
+                                    <p class="text-sm text-sky-800 italic" id="${promptId}">${aiPrompt}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>`;
+            }).join('');
+
+            const today = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+            output.innerHTML = `
+                <div class="bg-white border-2 border-teal-300 rounded-xl p-5">
+                    <div class="flex justify-between items-center mb-4">
+                        <div>
+                            <h4 class="text-lg font-bold text-teal-900">Your Prep Plan</h4>
+                            <p class="text-xs text-gray-500">${moduleName} &middot; ${taskType} &middot; ${today}</p>
+                        </div>
+                        <button onclick="window.print()" class="no-print text-sm text-gray-500 hover:text-gray-700 border border-gray-300 rounded-lg px-3 py-1">Print</button>
+                    </div>
+                    <p class="text-sm text-gray-600 mb-4">Based on your metacognitive profile, focus on these strategies before and during this module:</p>
+                    ${strategies}
+                </div>`;
+            output.classList.remove('hidden');
+        }
+
+        // ===== Copy AI Prompt =====
+        function copyPrompt(id, btn) {
+            const text = document.getElementById(id)?.textContent || '';
+            navigator.clipboard.writeText(text).then(() => {
+                if (btn) {
+                    btn.textContent = 'Copied!';
+                    btn.classList.add('copied');
+                    setTimeout(() => { btn.textContent = 'Copy'; btn.classList.remove('copied'); }, 2000);
+                }
+            }).catch(() => {
+                const ta = document.createElement('textarea');
+                ta.value = text; document.body.appendChild(ta);
+                ta.select(); document.execCommand('copy');
+                document.body.removeChild(ta);
+                if (btn) { btn.textContent = 'Copied!'; btn.classList.add('copied'); setTimeout(() => { btn.textContent = 'Copy'; btn.classList.remove('copied'); }, 2000); }
+            });
+        }
+
+        // ===== Submit Reflection =====
+        function submitReflection() {
+            const text = document.getElementById('reflection-input').value.trim();
+            const status = document.getElementById('reflection-status');
+            if (!text) { status.textContent = 'Please write a reflection before submitting.'; return; }
+            const payload = {
+                pathway: appState.pathway,
+                reflection: text
+            };
+            if (appState.pathway === 2) {
+                payload.courseCode = appState.courseCode;
+                payload.studentId = appState.studentId;
+            }
+            status.textContent = 'Submitting...';
+            fetch(SCRIPT_URL, {
+                method: 'POST', mode: 'no-cors', cache: 'no-cache',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            })
+            .then(() => {
+                appState.reflectionSubmitted = true;
+                status.textContent = 'Reflection submitted. Thank you!';
+                status.style.color = 'green';
+            })
+            .catch(() => { status.textContent = 'Could not submit. Please try again.'; status.style.color = 'red'; });
+        }
+    </script>
+</body>
+</html>
