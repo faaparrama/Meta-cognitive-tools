@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,7 +10,10 @@
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
-        body { font-family: 'Inter', sans-serif; }
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
         .form-radio {
             -webkit-appearance: none;
             -moz-appearance: none;
@@ -26,25 +30,44 @@
             margin-right: 0.5rem;
             transition: background-color 0.2s ease-in-out, border-color 0.2s ease-in-out;
         }
-        .form-radio:checked { border-color: #4f46e5; background-color: #4f46e5; }
+
+        .form-radio:checked {
+            border-color: #4f46e5;
+            background-color: #4f46e5;
+        }
+
         .form-radio:checked::after {
             content: '';
             position: absolute;
-            top: 50%; left: 50%;
-            width: 0.5em; height: 0.5em;
+            top: 50%;
+            left: 50%;
+            width: 0.5em;
+            height: 0.5em;
             border-radius: 50%;
             background-color: white;
             transform: translate(-50%, -50%);
         }
-        .form-radio:focus { outline: none; box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.4); }
-        .screen { display: none; }
-        .screen.active { display: block; }
+
+        .form-radio:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.4);
+        }
+
+        .screen {
+            display: none;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
         .ai-prompt-box {
             background: #f0f9ff;
             border: 1px solid #bae6fd;
             border-radius: 0.5rem;
             padding: 0.75rem 1rem;
         }
+
         .copy-btn {
             font-size: 0.7rem;
             padding: 2px 8px;
@@ -55,23 +78,43 @@
             cursor: pointer;
             transition: background 0.15s;
         }
-        .copy-btn:hover { background: #e0f2fe; }
-        .copy-btn.copied { background: #d1fae5; border-color: #6ee7b7; color: #065f46; }
+
+        .copy-btn:hover {
+            background: #e0f2fe;
+        }
+
+        .copy-btn.copied {
+            background: #d1fae5;
+            border-color: #6ee7b7;
+            color: #065f46;
+        }
+
         .pathway-card {
             transition: transform 0.2s, box-shadow 0.2s;
             cursor: pointer;
         }
+
         .pathway-card:hover {
             transform: translateY(-4px);
-            box-shadow: 0 12px 24px rgba(0,0,0,0.1);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
         }
+
         @media print {
-            .no-print { display: none !important; }
-            .screen { display: block !important; }
-            body { background: white; }
+            .no-print {
+                display: none !important;
+            }
+
+            .screen {
+                display: block !important;
+            }
+
+            body {
+                background: white;
+            }
         }
     </style>
 </head>
+
 <body class="bg-gray-100 text-gray-800">
 
     <!-- ========== SCREEN: LANDING ========== -->
@@ -79,34 +122,49 @@
         <div class="container mx-auto p-4 sm:p-6 md:p-8 max-w-4xl">
             <div class="bg-white shadow-lg rounded-2xl overflow-hidden">
                 <div class="bg-indigo-600 text-white p-8 sm:p-10 text-center">
-                    <h1 class="text-3xl sm:text-4xl font-bold">Metacognitive Awareness Inventory</h1>
+                    <h1 class="text-3xl sm:text-4xl font-bold">Enhancing Student Meta-Cognitive Skills</h1>
                     <p class="mt-3 text-indigo-200 text-lg">Understand how you think about your own learning</p>
-                    <p class="mt-1 text-indigo-300 text-sm">Adapted from Schraw & Dennison (1994) by Andy Parra-Martinez, PhD</p>
+                    <p class="mt-1 text-indigo-300 text-sm">Adapted from Schraw & Dennison (1994) by Andy
+                        Parra-Martinez, PhD</p>
                 </div>
                 <div class="p-6 sm:p-10">
                     <p class="text-center text-gray-600 mb-8">Choose how you'd like to take the inventory:</p>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <!-- Pathway 1 -->
-                        <div class="pathway-card bg-white border-2 border-indigo-200 rounded-xl p-6 text-center" onclick="startPathway(1)">
-                            <div class="w-16 h-16 bg-indigo-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                                <svg class="w-8 h-8 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                        <div class="pathway-card bg-white border-2 border-indigo-200 rounded-xl p-6 text-center"
+                            onclick="startPathway(1)">
+                            <div
+                                class="w-16 h-16 bg-indigo-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <svg class="w-8 h-8 text-indigo-600" fill="none" stroke="currentColor"
+                                    viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                                 </svg>
                             </div>
                             <h3 class="text-xl font-bold text-gray-900 mb-2">Individual Assessment</h3>
-                            <p class="text-gray-500 text-sm mb-4">One-time anonymous survey with personalized feedback and AI-powered study recommendations.</p>
-                            <span class="inline-block bg-indigo-600 text-white font-semibold py-2 px-6 rounded-lg text-sm">Get Started</span>
+                            <p class="text-gray-500 text-sm mb-4">One-time anonymous survey with personalized feedback
+                                and AI-powered study recommendations.</p>
+                            <span
+                                class="inline-block bg-indigo-600 text-white font-semibold py-2 px-6 rounded-lg text-sm">Get
+                                Started</span>
                         </div>
                         <!-- Pathway 2 -->
-                        <div class="pathway-card bg-white border-2 border-teal-200 rounded-xl p-6 text-center" onclick="startPathway(2)">
-                            <div class="w-16 h-16 bg-teal-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                                <svg class="w-8 h-8 text-teal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+                        <div class="pathway-card bg-white border-2 border-teal-200 rounded-xl p-6 text-center"
+                            onclick="startPathway(2)">
+                            <div
+                                class="w-16 h-16 bg-teal-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <svg class="w-8 h-8 text-teal-600" fill="none" stroke="currentColor"
+                                    viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
                                 </svg>
                             </div>
                             <h3 class="text-xl font-bold text-gray-900 mb-2">Course-Based Assessment</h3>
-                            <p class="text-gray-500 text-sm mb-4">Track your metacognitive growth across a semester with your class. Includes a personalized module prep planner.</p>
-                            <span class="inline-block bg-teal-600 text-white font-semibold py-2 px-6 rounded-lg text-sm">Log In to Your Course</span>
+                            <p class="text-gray-500 text-sm mb-4">Track your metacognitive growth across a semester with
+                                your class. Includes a personalized module prep planner.</p>
+                            <span
+                                class="inline-block bg-teal-600 text-white font-semibold py-2 px-6 rounded-lg text-sm">Log
+                                In to Your Course</span>
                         </div>
                     </div>
                 </div>
@@ -123,22 +181,33 @@
                     <p class="mt-1 text-indigo-200 text-sm">Please read the following before proceeding</p>
                 </div>
                 <div class="p-6 sm:p-8">
-                    <div class="prose prose-sm max-w-none bg-gray-50 border border-gray-200 rounded-lg p-6 mb-6 max-h-96 overflow-y-auto">
-                        <p>You are invited to participate in a survey about your perceptions of use of metacognitive strategies. This questionnaire is based on the Metacognitive Awareness Inventory by Schraw, G., & Dennison, R. S. (1994).</p>
-                        <p class="mt-4"><strong>Purpose:</strong> To understand your use of metacognitive strategies in learning contexts.</p>
-                        <p class="mt-4"><strong>What to expect:</strong> You will answer 52 questions across 5 dimensions using True/False scale. The survey takes approximately 5-8 minutes.</p>
-                        <p class="mt-4"><strong>Privacy:</strong> Your responses are collected anonymously. No personally identifiable information is recorded. Aggregate data may be used for research and educational improvement purposes.</p>
-                        <p class="mt-4"><strong>Voluntary:</strong> Your participation is completely voluntary. You may withdraw at any time by closing the browser window.</p>
+                    <div
+                        class="prose prose-sm max-w-none bg-gray-50 border border-gray-200 rounded-lg p-6 mb-6 max-h-96 overflow-y-auto">
+                        <p>You are invited to participate in a survey about your perceptions of use of metacognitive
+                            strategies. This questionnaire is based on the Metacognitive Awareness Inventory by Schraw,
+                            G., & Dennison, R. S. (1994).</p>
+                        <p class="mt-4"><strong>Purpose:</strong> To understand your use of metacognitive strategies in
+                            learning contexts.</p>
+                        <p class="mt-4"><strong>What to expect:</strong> You will answer 52 questions across 5
+                            dimensions using True/False scale. The survey takes approximately 5-8 minutes.</p>
+                        <p class="mt-4"><strong>Privacy:</strong> Your responses are collected anonymously. No
+                            personally identifiable information is recorded. Aggregate data may be used for research and
+                            educational improvement purposes.</p>
+                        <p class="mt-4"><strong>Voluntary:</strong> Your participation is completely voluntary. You may
+                            withdraw at any time by closing the browser window.</p>
                     </div>
                     <div class="flex flex-col sm:flex-row gap-3">
-                        <button onclick="acceptConsent()" class="flex-1 bg-indigo-600 text-white font-bold py-3 px-6 rounded-lg hover:bg-indigo-700 transition-colors">
+                        <button onclick="acceptConsent()"
+                            class="flex-1 bg-indigo-600 text-white font-bold py-3 px-6 rounded-lg hover:bg-indigo-700 transition-colors">
                             I Agree & Continue
                         </button>
-                        <button onclick="declineConsent()" class="flex-1 bg-gray-200 text-gray-700 font-bold py-3 px-6 rounded-lg hover:bg-gray-300 transition-colors">
+                        <button onclick="declineConsent()"
+                            class="flex-1 bg-gray-200 text-gray-700 font-bold py-3 px-6 rounded-lg hover:bg-gray-300 transition-colors">
                             I Do Not Agree
                         </button>
                     </div>
-                    <p id="consent-declined-msg" class="text-center mt-3 text-sm text-red-500 hidden">You must agree to the consent to proceed. You have been returned to the main page.</p>
+                    <p id="consent-declined-msg" class="text-center mt-3 text-sm text-red-500 hidden">You must agree to
+                        the consent to proceed. You have been returned to the main page.</p>
                 </div>
             </div>
         </div>
@@ -150,12 +219,14 @@
             <div class="bg-white shadow-lg rounded-2xl overflow-hidden">
                 <div class="bg-indigo-600 text-white p-6 sm:p-8">
                     <h1 class="text-2xl font-bold">Demographics</h1>
-                    <p class="mt-1 text-indigo-200 text-sm">This information is collected anonymously for research purposes</p>
+                    <p class="mt-1 text-indigo-200 text-sm">This information is collected anonymously for research
+                        purposes</p>
                 </div>
                 <form id="demographics-form" class="p-6 sm:p-8 space-y-5">
                     <div>
                         <label class="block text-sm font-medium text-gray-700 mb-1">Age Range</label>
-                        <select name="age" required class="w-full p-3 border border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500">
+                        <select name="age" required
+                            class="w-full p-3 border border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500">
                             <option value="">Select...</option>
                             <option value="18-20">18-20</option>
                             <option value="21-23">21-23</option>
@@ -166,7 +237,8 @@
                     </div>
                     <div>
                         <label class="block text-sm font-medium text-gray-700 mb-1">Gender</label>
-                        <select name="gender" required class="w-full p-3 border border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500">
+                        <select name="gender" required
+                            class="w-full p-3 border border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500">
                             <option value="">Select...</option>
                             <option value="Male">Male</option>
                             <option value="Female">Female</option>
@@ -175,21 +247,36 @@
                         </select>
                     </div>
                     <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-2">Race / Ethnicity <span class="text-gray-400 text-xs">(select all that apply)</span></label>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Race / Ethnicity <span
+                                class="text-gray-400 text-xs">(select all that apply)</span></label>
                         <div class="space-y-2">
-                            <label class="flex items-center"><input type="checkbox" name="ethnicity" value="White" class="rounded border-gray-300 text-indigo-600 mr-2"> White</label>
-                            <label class="flex items-center"><input type="checkbox" name="ethnicity" value="Black/African American" class="rounded border-gray-300 text-indigo-600 mr-2"> Black / African American</label>
-                            <label class="flex items-center"><input type="checkbox" name="ethnicity" value="Hispanic/Latino" class="rounded border-gray-300 text-indigo-600 mr-2"> Hispanic / Latino</label>
-                            <label class="flex items-center"><input type="checkbox" name="ethnicity" value="Asian" class="rounded border-gray-300 text-indigo-600 mr-2"> Asian</label>
-                            <label class="flex items-center"><input type="checkbox" name="ethnicity" value="Native American" class="rounded border-gray-300 text-indigo-600 mr-2"> Native American</label>
-                            <label class="flex items-center"><input type="checkbox" name="ethnicity" value="Pacific Islander" class="rounded border-gray-300 text-indigo-600 mr-2"> Pacific Islander</label>
-                            <label class="flex items-center"><input type="checkbox" name="ethnicity" value="Other" class="rounded border-gray-300 text-indigo-600 mr-2"> Other</label>
-                            <label class="flex items-center"><input type="checkbox" name="ethnicity" value="Prefer not to say" class="rounded border-gray-300 text-indigo-600 mr-2"> Prefer not to say</label>
+                            <label class="flex items-center"><input type="checkbox" name="ethnicity" value="White"
+                                    class="rounded border-gray-300 text-indigo-600 mr-2"> White</label>
+                            <label class="flex items-center"><input type="checkbox" name="ethnicity"
+                                    value="Black/African American" class="rounded border-gray-300 text-indigo-600 mr-2">
+                                Black / African American</label>
+                            <label class="flex items-center"><input type="checkbox" name="ethnicity"
+                                    value="Hispanic/Latino" class="rounded border-gray-300 text-indigo-600 mr-2">
+                                Hispanic / Latino</label>
+                            <label class="flex items-center"><input type="checkbox" name="ethnicity" value="Asian"
+                                    class="rounded border-gray-300 text-indigo-600 mr-2"> Asian</label>
+                            <label class="flex items-center"><input type="checkbox" name="ethnicity"
+                                    value="Native American" class="rounded border-gray-300 text-indigo-600 mr-2"> Native
+                                American</label>
+                            <label class="flex items-center"><input type="checkbox" name="ethnicity"
+                                    value="Pacific Islander" class="rounded border-gray-300 text-indigo-600 mr-2">
+                                Pacific Islander</label>
+                            <label class="flex items-center"><input type="checkbox" name="ethnicity" value="Other"
+                                    class="rounded border-gray-300 text-indigo-600 mr-2"> Other</label>
+                            <label class="flex items-center"><input type="checkbox" name="ethnicity"
+                                    value="Prefer not to say" class="rounded border-gray-300 text-indigo-600 mr-2">
+                                Prefer not to say</label>
                         </div>
                     </div>
                     <div>
                         <label class="block text-sm font-medium text-gray-700 mb-1">Academic Classification</label>
-                        <select name="classification" required class="w-full p-3 border border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500">
+                        <select name="classification" required
+                            class="w-full p-3 border border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500">
                             <option value="">Select...</option>
                             <option value="Freshman">Freshman</option>
                             <option value="Sophomore">Sophomore</option>
@@ -200,11 +287,14 @@
                     </div>
                     <div>
                         <label class="block text-sm font-medium text-gray-700 mb-1">Major / Field of Study</label>
-                        <input type="text" name="major" required class="w-full p-3 border border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500" placeholder="e.g., Psychology, Engineering">
+                        <input type="text" name="major" required
+                            class="w-full p-3 border border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500"
+                            placeholder="e.g., Psychology, Engineering">
                     </div>
                     <div>
                         <label class="block text-sm font-medium text-gray-700 mb-1">GPA Range</label>
-                        <select name="gpa" required class="w-full p-3 border border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500">
+                        <select name="gpa" required
+                            class="w-full p-3 border border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500">
                             <option value="">Select...</option>
                             <option value="Below 2.0">Below 2.0</option>
                             <option value="2.0-2.49">2.0 - 2.49</option>
@@ -215,15 +305,20 @@
                         </select>
                     </div>
                     <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-2">Do you have prior experience with metacognitive strategies?</label>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Do you have prior experience with
+                            metacognitive strategies?</label>
                         <div class="flex items-center space-x-6">
-                            <label class="flex items-center"><input type="radio" name="priorExperience" value="Yes" class="form-radio" required> <span class="ml-2">Yes</span></label>
-                            <label class="flex items-center"><input type="radio" name="priorExperience" value="No" class="form-radio"> <span class="ml-2">No</span></label>
-                            <label class="flex items-center"><input type="radio" name="priorExperience" value="Not sure" class="form-radio"> <span class="ml-2">Not sure</span></label>
+                            <label class="flex items-center"><input type="radio" name="priorExperience" value="Yes"
+                                    class="form-radio" required> <span class="ml-2">Yes</span></label>
+                            <label class="flex items-center"><input type="radio" name="priorExperience" value="No"
+                                    class="form-radio"> <span class="ml-2">No</span></label>
+                            <label class="flex items-center"><input type="radio" name="priorExperience" value="Not sure"
+                                    class="form-radio"> <span class="ml-2">Not sure</span></label>
                         </div>
                     </div>
                     <div class="pt-4 border-t">
-                        <button type="submit" class="w-full bg-indigo-600 text-white font-bold py-3 px-6 rounded-lg hover:bg-indigo-700 transition-colors text-lg">
+                        <button type="submit"
+                            class="w-full bg-indigo-600 text-white font-bold py-3 px-6 rounded-lg hover:bg-indigo-700 transition-colors text-lg">
                             Continue to Survey
                         </button>
                     </div>
@@ -243,17 +338,23 @@
                 <div class="p-6 sm:p-8 space-y-5">
                     <div>
                         <label class="block text-sm font-medium text-gray-700 mb-1">Course Code</label>
-                        <input type="text" id="login-course-code" placeholder="e.g., EPY3143-S26" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-teal-500 focus:border-teal-500 uppercase" required>
+                        <input type="text" id="login-course-code" placeholder="e.g., EPY3143-S26"
+                            class="w-full p-3 border border-gray-300 rounded-lg focus:ring-teal-500 focus:border-teal-500 uppercase"
+                            required>
                     </div>
                     <div>
                         <label class="block text-sm font-medium text-gray-700 mb-1">Student ID</label>
-                        <input type="text" id="login-student-id" placeholder="e.g., 123456789" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-teal-500 focus:border-teal-500" required>
+                        <input type="text" id="login-student-id" placeholder="e.g., 123456789"
+                            class="w-full p-3 border border-gray-300 rounded-lg focus:ring-teal-500 focus:border-teal-500"
+                            required>
                     </div>
                     <p id="login-error" class="text-sm text-red-500 hidden"></p>
-                    <button id="login-btn" onclick="handleLogin()" class="w-full bg-teal-600 text-white font-bold py-3 px-6 rounded-lg hover:bg-teal-700 transition-colors text-lg">
+                    <button id="login-btn" onclick="handleLogin()"
+                        class="w-full bg-teal-600 text-white font-bold py-3 px-6 rounded-lg hover:bg-teal-700 transition-colors text-lg">
                         Enter
                     </button>
-                    <button onclick="navigateTo('landing')" class="w-full text-gray-500 text-sm hover:text-gray-700 transition-colors">
+                    <button onclick="navigateTo('landing')"
+                        class="w-full text-gray-500 text-sm hover:text-gray-700 transition-colors">
                         &larr; Back to Home
                     </button>
                 </div>
@@ -269,7 +370,8 @@
                 <div id="survey-header" class="bg-indigo-600 text-white p-6 sm:p-8 rounded-t-2xl">
                     <h1 class="text-3xl font-bold">Metacognitive Awareness Inventory (MAI)</h1>
                     <h2 class="text-lg mt-2">Adapted for EPY 3143 by Andy Parra-Martinez, PhD</h2>
-                    <p class="mt-2 text-indigo-200">Think of yourself as a learner and read each statement carefully. Consider if the statement is generally true or false for you.</p>
+                    <p class="mt-2 text-indigo-200">Think of yourself as a learner and read each statement carefully.
+                        Consider if the statement is generally true or false for you.</p>
                 </div>
 
                 <!-- Form -->
@@ -279,7 +381,8 @@
 
                     <!-- Submit -->
                     <div class="pt-6 border-t border-gray-200">
-                        <button type="submit" id="submit-button" class="w-full bg-indigo-600 text-white font-bold py-3 px-6 rounded-lg hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition-colors duration-300 text-lg">
+                        <button type="submit" id="submit-button"
+                            class="w-full bg-indigo-600 text-white font-bold py-3 px-6 rounded-lg hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition-colors duration-300 text-lg">
                             Calculate My Score & Get Feedback
                         </button>
                         <p id="submission-status" class="text-center mt-2 text-sm text-gray-500"></p>
@@ -297,7 +400,9 @@
                     <!-- Results Header -->
                     <div class="flex justify-between items-center pb-4 border-b">
                         <h2 class="text-2xl font-bold text-gray-900">Your Metacognitive Profile</h2>
-                        <button onclick="window.print()" class="no-print text-sm text-gray-500 hover:text-gray-700 border border-gray-300 rounded-lg px-3 py-1">Print / Save PDF</button>
+                        <button onclick="window.print()"
+                            class="no-print text-sm text-gray-500 hover:text-gray-700 border border-gray-300 rounded-lg px-3 py-1">Print
+                            / Save PDF</button>
                     </div>
 
                     <!-- Radar Chart -->
@@ -314,10 +419,14 @@
                     <!-- Reflection (Pathway 1 only) -->
                     <div id="reflection-section" class="mt-8 border-t pt-6">
                         <h3 class="text-base font-semibold text-gray-700 mb-1">Personal Reflection</h3>
-                        <p class="text-sm text-gray-500 mb-2">Based on your results, what is one thing you will change about how you study or use AI tools this semester?</p>
-                        <textarea id="reflection-input" rows="3" placeholder="Write your reflection here..." class="w-full p-3 border border-gray-300 rounded-lg text-sm focus:ring-indigo-500 focus:border-indigo-500 resize-none"></textarea>
+                        <p class="text-sm text-gray-500 mb-2">Based on your results, what is one thing you will change
+                            about how you study or use AI tools this semester?</p>
+                        <textarea id="reflection-input" rows="3" placeholder="Write your reflection here..."
+                            class="w-full p-3 border border-gray-300 rounded-lg text-sm focus:ring-indigo-500 focus:border-indigo-500 resize-none"></textarea>
                         <div class="flex items-center gap-3 mt-2 no-print">
-                            <button onclick="submitReflection()" class="bg-teal-600 text-white text-sm font-medium py-2 px-4 rounded-lg hover:bg-teal-700">Submit Reflection</button>
+                            <button onclick="submitReflection()"
+                                class="bg-teal-600 text-white text-sm font-medium py-2 px-4 rounded-lg hover:bg-teal-700">Submit
+                                Reflection</button>
                             <p id="reflection-status" class="text-xs text-gray-500"></p>
                         </div>
                     </div>
@@ -342,7 +451,8 @@
                     <!-- Growth Chart -->
                     <div>
                         <h3 class="text-lg font-bold text-gray-900 mb-1">Your Metacognitive Growth</h3>
-                        <p class="text-sm text-gray-500 mb-4">Compare your initial assessment with your most recent results.</p>
+                        <p class="text-sm text-gray-500 mb-4">Compare your initial assessment with your most recent
+                            results.</p>
                         <div class="max-w-md mx-auto">
                             <canvas id="growth-radar-chart"></canvas>
                         </div>
@@ -354,17 +464,20 @@
                     <!-- Module Prep Planner -->
                     <div>
                         <h3 class="text-lg font-bold text-gray-900 mb-1">Module Prep Planner</h3>
-                        <p class="text-sm text-gray-500 mb-4">Get personalized study strategies based on your metacognitive profile and upcoming work.</p>
+                        <p class="text-sm text-gray-500 mb-4">Get personalized study strategies based on your
+                            metacognitive profile and upcoming work.</p>
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
                             <div>
                                 <label class="block text-sm font-medium text-gray-700 mb-1">Upcoming Module</label>
-                                <select id="planner-module" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-teal-500 focus:border-teal-500">
+                                <select id="planner-module"
+                                    class="w-full p-3 border border-gray-300 rounded-lg focus:ring-teal-500 focus:border-teal-500">
                                     <option value="">Loading modules...</option>
                                 </select>
                             </div>
                             <div>
                                 <label class="block text-sm font-medium text-gray-700 mb-1">Type of Work</label>
-                                <select id="planner-task-type" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-teal-500 focus:border-teal-500">
+                                <select id="planner-task-type"
+                                    class="w-full p-3 border border-gray-300 rounded-lg focus:ring-teal-500 focus:border-teal-500">
                                     <option value="">Select task type...</option>
                                     <option value="Reading heavy">Reading heavy</option>
                                     <option value="Problem-solving">Problem-solving</option>
@@ -374,7 +487,8 @@
                                 </select>
                             </div>
                         </div>
-                        <button onclick="generatePrepPlan()" class="bg-teal-600 text-white font-semibold py-2 px-6 rounded-lg hover:bg-teal-700 transition-colors">
+                        <button onclick="generatePrepPlan()"
+                            class="bg-teal-600 text-white font-semibold py-2 px-6 rounded-lg hover:bg-teal-700 transition-colors">
                             Generate My Prep Plan
                         </button>
                         <div id="prep-plan-output" class="mt-6 hidden"></div>
@@ -386,13 +500,15 @@
                     <div class="text-center">
                         <h3 class="text-lg font-bold text-gray-900 mb-2">Retake the MAI Survey</h3>
                         <p class="text-sm text-gray-500 mb-4">Track your progress by completing the inventory again.</p>
-                        <button onclick="startRetake()" class="bg-indigo-600 text-white font-semibold py-2 px-6 rounded-lg hover:bg-indigo-700 transition-colors">
+                        <button onclick="startRetake()"
+                            class="bg-indigo-600 text-white font-semibold py-2 px-6 rounded-lg hover:bg-indigo-700 transition-colors">
                             Retake MAI Survey
                         </button>
                     </div>
 
                     <div class="text-center pt-4 border-t">
-                        <button onclick="navigateTo('landing')" class="text-gray-500 text-sm hover:text-gray-700">&larr; Back to Home</button>
+                        <button onclick="navigateTo('landing')" class="text-gray-500 text-sm hover:text-gray-700">&larr;
+                            Back to Home</button>
                     </div>
                 </div>
             </div>
@@ -462,7 +578,7 @@
         }
 
         // ===== Pathway 1: Demographics =====
-        document.getElementById('demographics-form').addEventListener('submit', function(e) {
+        document.getElementById('demographics-form').addEventListener('submit', function (e) {
             e.preventDefault();
             const form = e.target;
             const ethnicityChecked = form.querySelectorAll('input[name="ethnicity"]:checked');
@@ -590,14 +706,14 @@
 
         // ===== Category Config =====
         const categoryBorderColor = {
-            "Declarative Knowledge":    "border-indigo-400",
-            "Procedural Knowledge":     "border-violet-400",
-            "Conditional Knowledge":    "border-purple-400",
-            "Planning":                 "border-teal-400",
-            "Information Management":   "border-cyan-400",
+            "Declarative Knowledge": "border-indigo-400",
+            "Procedural Knowledge": "border-violet-400",
+            "Conditional Knowledge": "border-purple-400",
+            "Planning": "border-teal-400",
+            "Information Management": "border-cyan-400",
             "Comprehension Monitoring": "border-green-400",
-            "Debugging Strategies":     "border-amber-400",
-            "Evaluation":               "border-orange-400"
+            "Debugging Strategies": "border-amber-400",
+            "Evaluation": "border-orange-400"
         };
 
         const knowledgeCategories = ["Declarative Knowledge", "Procedural Knowledge", "Conditional Knowledge"];
@@ -842,7 +958,7 @@
         renderQuestionSet(regulationQuestions);
 
         // ===== Form Submission =====
-        document.getElementById('mai-form').addEventListener('submit', function(e) {
+        document.getElementById('mai-form').addEventListener('submit', function (e) {
             e.preventDefault();
             const submitButton = document.getElementById('submit-button');
             const statusMessage = document.getElementById('submission-status');
@@ -900,20 +1016,20 @@
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(dataToSubmit)
             })
-            .then(() => {
-                statusMessage.textContent = 'Your results have been submitted successfully.';
-                statusMessage.style.color = 'green';
-            })
-            .catch(error => {
-                console.error('Error:', error);
-                statusMessage.textContent = 'Could not submit results. Please check your connection or contact your instructor.';
-                statusMessage.style.color = 'red';
-            })
-            .finally(() => {
-                submitButton.disabled = false;
-                submitButton.textContent = 'Calculate My Score & Get Feedback';
-                displayResults(scores, categoryTotals);
-            });
+                .then(() => {
+                    statusMessage.textContent = 'Your results have been submitted successfully.';
+                    statusMessage.style.color = 'green';
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    statusMessage.textContent = 'Could not submit results. Please check your connection or contact your instructor.';
+                    statusMessage.style.color = 'red';
+                })
+                .finally(() => {
+                    submitButton.disabled = false;
+                    submitButton.textContent = 'Calculate My Score & Get Feedback';
+                    displayResults(scores, categoryTotals);
+                });
         });
 
         // ===== Display Results =====
@@ -1108,7 +1224,7 @@
             );
 
             const datasets = [{
-                label: priorScores ? 'Latest (%)'  : 'Score (%)',
+                label: priorScores ? 'Latest (%)' : 'Score (%)',
                 data,
                 backgroundColor: 'rgba(79, 70, 229, 0.15)',
                 borderColor: 'rgba(79, 70, 229, 0.8)',
@@ -1335,13 +1451,14 @@
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(payload)
             })
-            .then(() => {
-                appState.reflectionSubmitted = true;
-                status.textContent = 'Reflection submitted. Thank you!';
-                status.style.color = 'green';
-            })
-            .catch(() => { status.textContent = 'Could not submit. Please try again.'; status.style.color = 'red'; });
+                .then(() => {
+                    appState.reflectionSubmitted = true;
+                    status.textContent = 'Reflection submitted. Thank you!';
+                    status.style.color = 'green';
+                })
+                .catch(() => { status.textContent = 'Could not submit. Please try again.'; status.style.color = 'red'; });
         }
     </script>
 </body>
+
 </html>
